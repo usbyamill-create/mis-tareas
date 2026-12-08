@@ -1,0 +1,3 @@
+"use client";
+import Link from "next/link";import {FiTrash2} from "react-icons/fi";
+export default function TareaItem({tarea,alternarTarea,eliminarTarea}){return <li className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><input aria-label="Marcar tarea como hecha" type="checkbox" checked={tarea.hecha} onChange={()=>alternarTarea(tarea.id)} className="h-5 w-5 accent-indigo-600"/><Link href={"/tarea/"+tarea.id} className={"flex-1 font-medium "+(tarea.hecha?"text-slate-400 line-through":"text-slate-700")}>{tarea.titulo}</Link><button onClick={()=>eliminarTarea(tarea.id)} aria-label="Eliminar tarea" className="rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600"><FiTrash2/></button></li>}
