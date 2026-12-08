@@ -1,0 +1,5 @@
+"use client";
+import {createContext,useContext,useEffect,useState} from "react";
+const TareasContext=createContext(null);
+export function TareasProvider({children}){const [tareas,setTareas]=useState([]);const [cargadas,setCargadas]=useState(false);useEffect(()=>{try{const v=localStorage.getItem("mis-tareas-v1");if(v)setTareas(JSON.parse(v))}catch{}finally{setCargadas(true)}},[]);useEffect(()=>{if(cargadas)localStorage.setItem("mis-tareas-v1",JSON.stringify(tareas))},[tareas,cargadas]);function agregarTarea(titulo){const limpio=titulo.trim();if(!limpio)return;setTareas(a=>[{id:Date.now()+Math.random(),titulo:limpio,hecha:false,creada:new Date().toLocaleDateString("es-CR")},...a])}function alternarTarea(id){setTareas(a=>a.map(t=>t.id===id?{...t,hecha:!t.hecha}:t))}function eliminarTarea(id){setTareas(a=>a.filter(t=>t.id!==id))}return <TareasContext.Provider value={{tareas,agregarTarea,alternarTarea,eliminarTarea,cargadas}}>{children}</TareasContext.Provider>}
+export function useTareas(){const c=useContext(TareasContext);if(!c)throw Error("useTareas requiere TareasProvider");return c}
